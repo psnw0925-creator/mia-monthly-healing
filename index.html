@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每月線上公益信念療癒｜希塔療癒公益共修</title>
+<meta name="description" content="每月一場 Zoom 線上公益共修，以希塔療癒引導冥想，一起拔除限制信念、建立支持自己的新信念。捐款不限金額，課後上架 Podcast。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#DFE6D8"/><path d="M20 30V18M20 20c0-5-4-8-9-8 0 5 4 8 9 8ZM20 18c0-4 3-7 8-7 0 4-3 7-8 7Z" fill="none" stroke="#3E2A20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span data-brand>[品牌名稱]</span><small>每月線上公益信念療癒</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主選單">
+      <a href="#flow">活動流程</a>
+      <a href="#topics">每月主題</a>
+      <a href="#join">參加方式</a>
+      <a href="#faq">常見問題</a>
+      <a class="btn sm" href="signup.html">填寫事前收集表單</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div class="hero-text">
+      <span class="eyebrow line">希塔療癒・每月一場線上公益共修</span>
+      <h1>把沒說出口的心聲，<br>一起輕輕放下
+        <svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#F0B79C" stroke-width="4" stroke-linecap="round"><path d="M8 20 L12 4"/><path d="M15 24 L30 12"/><path d="M16 32 L34 32"/></g></svg>
+      </h1>
+      <p class="sub">在工作、感情、家人與人際之間，我們常常習慣先懂事、先扛住、先配合。每個月一個主題，透過冥想與集體信念練習，陪你拔除限制信念，建立溫柔支持自己的新信念。</p>
+      <div class="chips">
+        <span class="chip peach">Zoom 線上</span>
+        <span class="chip">捐款不限金額</span>
+        <span class="chip peach">錯過也能聽 Podcast</span>
+      </div>
+      <div class="ctas">
+        <a class="btn" id="heroCta" href="signup.html">報名本月活動 →</a>
+        <a class="btn ghost" href="#topics">看每月主題</a>
+      </div>
+    </div>
+    <div class="frame" id="nextCard">
+      <div class="inner">
+        <p class="next-label">— 下一場 —</p>
+        <h2 class="next-title">載入中…</h2>
+      </div>
+    </div>
+  </section>
+
+  <div class="grass" aria-hidden="true"></div>
+
+  <section class="band" id="flow">
+    <div class="wrap">
+      <span class="eyebrow">THE SESSION</span>
+      <h2 class="sec-title">每一場，都是這四個步驟</h2>
+      <p class="sec-lead">不需要任何基礎，準備一杯白開水和一個安靜的角落就可以。</p>
+      <div class="grid g4">
+        <div class="card"><span class="num">01</span><h3>事前收集</h3><p>活動前填寫表單，寫下你在這個主題裡的真實心聲。</p></div>
+        <div class="card"><span class="num peach">02</span><h3>當天冥想</h3><p>以希塔療癒引導，讓身心安定下來，回到自己身上。</p></div>
+        <div class="card"><span class="num">03</span><h3>集體拔除限制信念</h3><p>一起看見並溫柔釋放卡住自己的舊信念。</p></div>
+        <div class="card"><span class="num peach">04</span><h3>集體下載正面信念</h3><p>建立溫柔支持自己的新信念，帶回生活裡。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sage" id="topics">
+    <div class="wrap">
+      <span class="eyebrow">TOPICS</span>
+      <h2 class="sec-title">每月一個主題，從 2026 年 12 月開始</h2>
+      <p class="sec-lead">點選月份，看看哪一場最像現在的你。</p>
+      <div class="group-head"><h3>2026 年｜首場</h3><span class="chip peach" id="firstState">報名中</span></div>
+      <div class="months" id="monthsFirst" role="group" aria-label="2026 年首場"></div>
+      <div class="group-head"><h3>2027 年度｜12 場</h3><span class="note-chip">每一場結束後，才開放下一場報名；現在可以先看主題</span></div>
+      <div class="months" id="monthsYear" role="group" aria-label="2027 年度月份"></div>
+      <div class="frame topic"><div class="inner" id="topicPanel" aria-live="polite"></div></div>
+    </div>
+  </section>
+
+  <section class="band peach" id="join">
+    <div class="wrap">
+      <span class="eyebrow">HOW TO JOIN</span>
+      <h2 class="sec-title" style="margin-bottom:36px">想參加，從這裡開始</h2>
+      <div class="grid g3">
+        <div class="card"><span class="num">01</span><h3>填寫事前收集表單</h3><p>選擇場次，寫下你的心聲，可以匿名。建議在活動前一週內送出，才來得及整理進當次。</p></div>
+        <div class="card"><span class="num peach">02</span><h3>完成一次捐款</h3><p>金額不限，自由隨喜支持公益；勾選確認即可，不需上傳證明。</p></div>
+        <div class="card"><span class="num">03</span><h3>留意 Email</h3><p>報名截止（活動前三天 15:00）後，統一寄出 Zoom 會議室連結與事前提醒。</p></div>
+      </div>
+      <div class="notes">
+        <div class="note"><b>不用擔心錯過</b><span>每一場課後都會剪輯上架 Podcast，當天沒空或想再聽一次都可以，上架時間會在 IG 通知。只放 Podcast，不放 YouTube。</span></div>
+        <div class="note peach"><b>當天無法參加？</b><span>也可以先留下心聲，不需填 Email、不需捐款，你的分享一樣會放進當天的集體練習裡。</span></div>
+        <a class="btn" href="signup.html">填寫事前收集表單 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:32px">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="sec-title">常見問題</h2>
+      </div>
+      <div class="faq">
+        <details><summary>活動要收費嗎？</summary><p>不收活動費。參與線上直播需完成一次捐款，金額不限，自由隨喜支持公益。</p></details>
+        <details><summary>一定要開鏡頭或發言嗎？</summary><p>非交流環節請保持麥克風關閉，也可以只用文字留言。<span data-camera></span></p></details>
+        <details><summary>錯過直播怎麼辦？</summary><p>不用擔心，每一場課後都會剪輯上架 Podcast，想重聽或當天沒空都能收聽，請關注 IG 的上架通知。</p></details>
+        <details><summary>什麼時候會收到 Zoom 連結？</summary><p>報名截止時間是活動前三天 15:00，截止後會統一寄出 Zoom 會議室連結與事前提醒，避免有人漏收。請留意信箱，也可以檢查一下垃圾郵件匣。</p></details>
+        <details><summary>活動前幾天才填，心聲還會被放進去嗎？</summary><p>活動前一週內收到的心聲，會整理進當次活動。在那之後到報名截止前，仍然可以報名參加，只是內容不保證來得及放進當次。</p></details>
+        <details><summary>我寫的內容會被公開嗎？</summary><p>不會具名公開。填寫內容只用於當天的引導、信念清理與匿名彙整。</p></details>
+        <details><summary>可以每個月都參加嗎？</summary><p>每場都可以參加，主題各自獨立，錯過前面的場次也不影響參加後面的主題，挑跟你有共鳴的場次就好。為了避免時間拉太長、忘記自己報過名而重複報名，報名會在每一場結束後，才開放下一場；想先預約提醒，可以加入官方 LINE，開放時會通知你。</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <b><span data-brand>[品牌名稱]</span>・每月線上公益信念療癒</b>
+      <div class="foot-links" id="footLinks"></div>
+    </div>
+    <p class="disclaimer">本活動為身心陪伴練習，不取代專業醫療或心理諮商；非屬專業醫療、法律或投資建議，亦不保證特定效果。<br>© <span id="yr">2027</span> <span data-brand>[品牌名稱]</span></p>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/topics.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

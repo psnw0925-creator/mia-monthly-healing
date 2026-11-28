@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>事前收集＋報名表單｜每月線上公益信念療癒</title>
+<meta name="description" content="每月線上公益信念療癒活動的事前收集與報名表單。可匿名填寫，當天無法參加也能先留下心聲。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#DFE6D8"/><path d="M20 30V18M20 20c0-5-4-8-9-8 0 5 4 8 9 8ZM20 18c0-4 3-7 8-7 0 4-3 7-8 7Z" fill="none" stroke="#3E2A20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span data-brand>[品牌名稱]</span><small>每月線上公益信念療癒</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主選單"><a href="index.html" style="display:inline-flex">← 回到首頁</a></nav>
+  </div>
+</header>
+
+<main class="wrap form-wrap">
+  <div class="form-aside">
+    <span class="eyebrow">SIGN UP</span>
+    <h1>事前收集＋報名表單</h1>
+    <p>不需要華麗辭藻、沒有標準答案，也不會被批判。你的每一句真實心聲，都會成為當天冥想引導、集體拔除限制信念與建立新信念的重要參考。</p>
+    <div class="note"><b>可以匿名</b><span>暱稱可填「匿名」或 IG 帳號，內容只用於活動引導與匿名彙整。</span></div>
+    <div class="note peach"><b>無法參加也能留下心聲</b><span>選「當天無法參與」就不需要填 Email、捐款與規則確認；之後也能在 Podcast 收聽。</span></div>
+  </div>
+
+  <div class="frame form-card">
+    <div class="inner">
+      <div class="done" id="noneView" hidden>
+        <h2>目前沒有開放報名的場次</h2>
+        <p>這個年度的場次都結束了，謝謝每一位參加的你。新的活動會在 IG 與官方 LINE 公布。</p>
+        <a class="btn ghost sm" href="index.html">回到首頁</a>
+      </div>
+
+      <div class="done" id="doneView" hidden>
+        <svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z" fill="#E9A688"/></svg>
+        <h2 id="doneTitle">謝謝你願意把真實的心聲交給我們</h2>
+        <p id="doneText"></p>
+        <button type="button" class="btn ghost sm" id="againBtn">再填寫一則</button>
+      </div>
+
+      <form id="form" novalidate>
+        <div class="current">
+          <p class="current-k">本次報名場次</p>
+          <p class="current-l" id="curLabel">載入中…</p>
+          <p class="current-t" id="curTitle"></p>
+          <div class="current-facts">
+            <span class="tip sage"><b>活動日期</b><span id="curDate"></span></span>
+            <span class="tip"><b>報名截止</b><span id="regTip"></span></span>
+          </div>
+          <p class="current-n">一次只開放一場報名，這一場結束後會自動換成下一場。想參加其他主題，可以先<a href="index.html#topics">看全部主題</a>。</p>
+        </div>
+        <p class="notice warn" id="closedNote" hidden>這一場的報名已經截止，無法再收到會議室連結；你仍然可以選「當天無法參與」先留下心聲。</p>
+
+        <div class="row2">
+          <label class="field">暱稱或 IG 帳號
+            <input class="input" type="text" id="nickname" maxlength="40" placeholder="例如：匿名 / 晚安小樹 / @handle" autocomplete="nickname">
+          </label>
+          <label class="field"><span>這個困擾最常發生在哪裡？ <span class="req" aria-hidden="true">*</span></span>
+            <select class="input" id="scenario" required>
+              <option value="">請選擇</option>
+              <option>職場 / 工作</option><option>伴侶 / 感情</option><option>原生家庭</option><option>社交 / 朋友</option><option>自我 / 身心</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="tip sage" id="voiceTipWrap"><b>心聲整理截止</b><span id="voiceTip">活動前一週。之後仍可填寫，但不保證來得及放進當次。</span></p>
+        <div id="questions" style="display:flex;flex-direction:column;gap:22px"></div>
+
+        <fieldset>
+          <legend>會參與當天的 Zoom 線上直播嗎？ <span class="req" aria-hidden="true">*</span></legend>
+          <div class="att">
+            <label><input type="radio" name="att" value="會，我想一起線上參與" checked><span>會，我想一起線上參與</span></label>
+            <label><input type="radio" name="att" value="想參加，但時間還在確認"><span>想參加，但時間還在確認</span></label>
+            <label><input type="radio" name="att" value="當天無法參與，想先留下心聲"><span>當天無法參與，想先留下心聲</span></label>
+          </div>
+        </fieldset>
+
+        <div id="liveSection" style="display:flex;flex-direction:column;gap:18px">
+          <label class="field"><span>聯絡 Email <span class="req" aria-hidden="true">*</span></span>
+            <span class="hint" style="color:var(--sage-ink)">報名截止後會統一寄出 Zoom 連結，請留意信箱，也記得檢查垃圾郵件</span>
+            <input class="input" type="email" id="email" placeholder="name@example.com" autocomplete="email" inputmode="email">
+          </label>
+          <div class="box">
+            <b>(1) 完成一次捐款（不限金額）</b>
+            <p>本系列為線上公益活動，參與直播需完成一次捐款，金額與對象不限，自由隨喜支持你想支持的公益單位。勾選即視為確認，不需上傳證明。</p>
+            <label class="check"><input type="checkbox" id="donated">已完成一次捐款（不限金額） <span class="req" aria-hidden="true">*</span></label>
+          </div>
+          <div class="box peach">
+            <b>(2) 事前準備與會議室規則（本活動使用「希塔療癒」技術進行）</b>
+            <ol>
+              <li>開始前準備好一杯白開水</li>
+              <li>心情保持平靜，準備好輕鬆且開放的心</li>
+              <li>在安心、舒適放鬆且不會被打擾的獨立空間參加</li>
+              <li>非交流環節，請勿開啟麥克風</li>
+              <li>參與者全程不得錄影、錄音與截圖</li>
+              <li>可以文字留言，但不得有騷擾、廣告推銷、粗話辱罵等行為，經發現或檢舉將直接請出會議室</li>
+              <li>本活動旨在提供方向建議與資訊支持，非屬專業醫療、法律或投資建議，亦不保證解決特定問題或達成預期效果</li>
+              <li>本活動屬公益分享性質，個人狀態與執行狀況不同，恕不保證特定效果</li>
+              <li>不用擔心錯過：每一場課後都會剪輯上架 Podcast，方便沒空參加或想再聽一次的你收聽（只上架 Podcast，不上 YouTube）。交流環節的發言聲音可能會一起收錄，若不想被收錄，可以改用文字留言。</li>
+            </ol>
+            <label class="check"><input type="checkbox" id="agreed">我已完整閱讀並同意以上事前準備與會議室規則（a～i） <span class="req" aria-hidden="true">*</span></label>
+          </div>
+        </div>
+
+        <p class="notice" id="voiceOnly" hidden>你選擇了「當天無法參與，想先留下心聲」，不需要填 Email，也不需要勾選捐款與規則，可以直接送出。</p>
+
+        <div class="hp" aria-hidden="true"><label>請勿填寫<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <p class="error" id="errorBox" role="alert" hidden></p>
+
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <button type="submit" class="btn" id="submitBtn">送出 →</button>
+          <p class="privacy">你的填寫內容僅供活動引導、信念清理與匿名彙整使用，Email 只用來寄送本活動的會議連結與提醒，不會提供給第三方。想刪除自己的資料，可以透過官方 LINE 或 IG 私訊告訴我們。</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <b><span data-brand>[品牌名稱]</span>・每月線上公益信念療癒</b>
+      <div class="foot-links" id="footLinks"></div>
+    </div>
+    <p class="disclaimer">本活動為身心陪伴練習，不取代專業醫療或心理諮商；非屬專業醫療、法律或投資建議，亦不保證特定效果。<br>© <span id="yr">2027</span> <span data-brand>[品牌名稱]</span></p>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/topics.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/signup.js"></script>
+</body>
+</html>
