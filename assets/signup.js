@@ -106,10 +106,23 @@
   });
   form.addEventListener("change", (e) => { if (e.target.name === "att") syncAttendance(); });
 
-  loadData().then((d) => {
+  // 使用者開始填寫後，就不再因為背景更新而重畫題目，避免打好的字被清掉
+  let typing = false;
+  form.addEventListener("input", () => { typing = true; });
+
+  loadData((d, fresh) => {
     fillCommon(d);
-    cur = openSession(d.sessions, new Date());
+    const next = openSession(d.sessions, new Date());
+    if (fresh && typing && cur && next && next.key === cur.key) { cur = Object.assign(next, { questions: cur.questions }); renderDeadlinesOnly(); return; }
+    cur = next;
     if (!cur) { form.hidden = true; $("noneView").hidden = false; return; }
+    form.hidden = !$("doneView").hidden; $("noneView").hidden = true;
     renderCurrent();
   });
+
+  function renderDeadlinesOnly() {
+    $("curDate").innerHTML = '<span class="nw">' + esc(cur.dateText) + "</span>" + (cur.date ? '　<span class="nw">' + esc(cur.timeText) + "</span>" : "");
+    $("regTip").textContent = cur.regText;
+    renderDeadlines();
+  }
 }

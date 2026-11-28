@@ -52,17 +52,24 @@
     return { settings, sessions };
   }
 
-  async function loadData() {
-    if (!CFG.APPS_SCRIPT_URL) return normalise(null);
+  // 先用「上次讀到的設定」（或預設值）立刻畫出畫面，再到背景讀取試算表；有變動才更新畫面。
+  const CACHE_KEY = "site-config-cache-v1";
+  function loadData(onData) {
+    let cached = null;
+    try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (e) { cached = null; }
+    onData(normalise(cached), false);
+    if (!CFG.APPS_SCRIPT_URL) return;
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 8000);
-    try {
-      const res = await fetch(CFG.APPS_SCRIPT_URL + "?action=config", { signal: ctrl.signal });
-      return normalise(await res.json());
-    } catch (e) {
-      console.warn("讀不到試算表設定，先使用預設內容", e);
-      return normalise(null);
-    } finally { clearTimeout(timer); }
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    fetch(CFG.APPS_SCRIPT_URL + "?action=config", { signal: ctrl.signal })
+      .then((res) => res.json())
+      .then((json) => {
+        const text = JSON.stringify(json);
+        try { localStorage.setItem(CACHE_KEY, text); } catch (e) { /* 瀏覽器不允許儲存時略過 */ }
+        if (text !== JSON.stringify(cached)) onData(normalise(json), true);
+      })
+      .catch((e) => console.warn("讀不到試算表設定，先使用目前內容", e))
+      .finally(() => clearTimeout(timer));
   }
 
   // 目前開放報名的場次：依順序第一個「還沒結束」的場次。一次只開放這一場。

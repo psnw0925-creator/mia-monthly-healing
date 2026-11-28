@@ -78,11 +78,14 @@
     const a = e.target.closest("[data-pick]"); if (a) pick(+a.dataset.pick);
   });
 
-  loadData().then((d) => {
+  let userPicked = false;
+  document.addEventListener("click", (e) => { if (e.target.closest(".month")) userPicked = true; });
+
+  loadData((d) => {
     data = d;
     fillCommon(d);
     open = openSession(d.sessions, new Date());
-    sel = open ? open.index : 0;
+    if (!userPicked) sel = open ? open.index : 0;
     renderButtons(); renderTopic(); renderNext();
   });
 }
