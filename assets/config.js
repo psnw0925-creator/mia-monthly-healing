@@ -7,7 +7,7 @@
  *    平常請直接改 Google 試算表，不需要改這個檔案。
  */
 window.SITE_CONFIG = {
-  APPS_SCRIPT_URL: "",
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxresZJPjRuEFrWW_o033mVhdQOv4nlvpNFq0SrsPIeAXqQ8RXrT1WirB4AOMlDah19OA/exec",
 
   DEFAULTS: {
     settings: {
