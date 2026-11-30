@@ -1,5 +1,6 @@
 /* 首頁：下一場卡片、2026 首場＋2027 年度主題切換、開放狀態 */
-{
+(function () {
+  "use strict";
   const { esc, loadData, openSession, waitFor, fillCommon } = window.SITE;
   let data = null, open = null, sel = 0;
 
@@ -91,4 +92,4 @@
   // 相容舊版 app.js（回傳 Promise 的版本），避免檔案新舊混用時畫面停在「載入中」
   const ret = loadData(onData);
   if (ret && typeof ret.then === "function") ret.then((d) => onData(d, true));
-}
+})();

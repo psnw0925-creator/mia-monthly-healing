@@ -1,5 +1,6 @@
 /* 報名頁：只顯示「目前開放報名」的那一場，題目、參與意願切換、送出到 Google 試算表 */
-{
+(function () {
+  "use strict";
   const { esc, loadData, openSession, fillCommon } = window.SITE;
   const CFG = window.SITE_CONFIG;
   const $ = (id) => document.getElementById(id);
@@ -50,8 +51,6 @@
 
   function validate() {
     if (!$("scenario").value) return "請選擇這個困擾最常發生在哪裡。";
-    if (!$("gender").value) return "請選擇性別（也可以選「不便透露」）。";
-    if (!$("age").value) return "請選擇年齡區間。";
     if (!$("q0").value.trim()) return "請先寫下第一題的心聲，讓我們能更貼近你的需要。";
     if (attValue() !== VOICE) {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("email").value.trim())) return "請填寫正確格式的 Email，報名截止後會用它寄送 Zoom 連結。";
@@ -74,8 +73,6 @@
       title: cur.topic.title,
       nickname: $("nickname").value.trim() || "匿名",
       scenario: $("scenario").value,
-      gender: $("gender").value,
-      age: $("age").value,
       attendance: attValue(),
       email: voice ? "" : $("email").value.trim(),
       donated: !voice && $("donated").checked,
@@ -131,4 +128,4 @@
     $("regTip").textContent = cur.regText;
     renderDeadlines();
   }
-}
+})();
