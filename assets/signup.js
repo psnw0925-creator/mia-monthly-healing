@@ -18,8 +18,8 @@
     $("regTip").textContent = cur.regText;
     qBox.innerHTML = cur.questions.map((q, i) =>
       '<label class="field"><span><span class="qn">Q' + (i + 1) + "</span>" + esc(q) +
-      ' <span class="hint">' + (i === 0 ? "（必填）" : "（選填）") + "</span></span>" +
-      '<textarea class="input" id="q' + i + '" rows="3" maxlength="2000" placeholder="把你想說的話寫在這裡，沒有標準答案……"' + (i === 0 ? " required" : "") + "></textarea></label>").join("");
+      ' <span class="hint">（必填）</span></span>' +
+      '<textarea class="input" id="q' + i + '" rows="3" maxlength="2000" placeholder="把你想說的話寫在這裡，沒有標準答案……"' + " required" + "></textarea></label>").join("");
     renderDeadlines();
   }
 
@@ -51,7 +51,9 @@
 
   function validate() {
     if (!$("scenario").value) return "請選擇這個困擾最常發生在哪裡。";
-    if (!$("q0").value.trim()) return "請先寫下第一題的心聲，讓我們能更貼近你的需要。";
+    for (let i = 0; i < cur.questions.length; i++) {
+      if (!$("q" + i).value.trim()) return "第 " + (i + 1) + " 題還沒填寫喔，三題都寫下來，能讓我們更貼近你的需要。";
+    }
     if (attValue() !== VOICE) {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("email").value.trim())) return "請填寫正確格式的 Email，報名截止後會用它寄送 Zoom 連結。";
       if (!$("donated").checked) return "請勾選「已完成一次捐款（不限金額）」。";
