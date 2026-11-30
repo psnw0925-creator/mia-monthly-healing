@@ -81,11 +81,14 @@
   let userPicked = false;
   document.addEventListener("click", (e) => { if (e.target.closest(".month")) userPicked = true; });
 
-  loadData((d) => {
+  const onData = (d) => {
     data = d;
     fillCommon(d);
     open = openSession(d.sessions, new Date());
     if (!userPicked) sel = open ? open.index : 0;
     renderButtons(); renderTopic(); renderNext();
-  });
+  };
+  // 相容舊版 app.js（回傳 Promise 的版本），避免檔案新舊混用時畫面停在「載入中」
+  const ret = loadData(onData);
+  if (ret && typeof ret.then === "function") ret.then((d) => onData(d, true));
 }
